@@ -19,6 +19,7 @@ This add-on is localized via WebExtension i18n (`_locales/**/messages.json`).
 | `pt_BR` | Português (Brasil) |
 | `pt_PT` | Português (Portugal) |
 | `ru` | Русский |
+| `tr` | Türkçe |
 | `zh_CN` | 简体中文 |
 | `zh_TW` | 繁體中文 |
 

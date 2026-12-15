@@ -25,6 +25,7 @@
     "pt_BR",
     "pt_PT",
     "ru",
+    "tr",
     "zh_CN",
     "zh_TW"
   ]);
@@ -42,6 +43,7 @@
     pt_br: "pt_BR",
     pt_pt: "pt_PT",
     ru: "ru",
+    tr: "tr",
     zh_cn: "zh_CN",
     zh_tw: "zh_TW"
   });
