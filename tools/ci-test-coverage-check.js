@@ -11,6 +11,7 @@ const {
 const ROOT = path.resolve(__dirname, "..");
 const REVIEW_RUNNER = "tools/check-review-clean.js";
 const WEBEXT_RUNNER = "tools/webext-linter-check.js";
+const WEBEXT_VERIFIER = "node_modules/@thunderbirdops/webext-linter/verify.js";
 
 function checkReviewAggregator(){
   const reviewSource = readText(REVIEW_RUNNER);
@@ -47,7 +48,7 @@ function checkPackageScripts(){
     "The WebExtension linter command must update and review"
   );
   assert(
-    scripts["webext-linter"] === "node node_modules/webext-linter/verify.js --eslint",
+    scripts["webext-linter"] === `node ${WEBEXT_VERIFIER} --eslint`,
     "Direct WebExtension linter reviews must include ESLint"
   );
   assert(!packageJson.overrides, "The linter must use upstream dependency versions without local overrides");
@@ -84,6 +85,7 @@ function checkWebextLinterArguments(){
       }
     }, { filename: WEBEXT_RUNNER });
     assert(calls.length === 1, "The WebExtension linter runner must invoke one verifier");
+    assert(calls[0].args[0] === path.join(ROOT, WEBEXT_VERIFIER), "The runner must use the installed Thunderbird verifier");
     assert(calls[0].args.includes("--eslint"), "The WebExtension linter runner must enable ESLint");
     assert(calls[0].args.includes("--allow-experiments"), "The WebExtension linter runner must allow the add-on's Experiments");
     assert(calls[0].options.stdio === "inherit", "The WebExtension linter runner must retain all verifier output");
@@ -116,7 +118,7 @@ function checkWebextPayloadFilter(){
   vm.runInNewContext(source, context, { filename: WEBEXT_RUNNER });
   for (const relativePath of [
     "WEBEXT-LINTER-CACHE/sources/sources.json",
-    "node_modules/webext-linter/verify.js",
+    WEBEXT_VERIFIER,
     "candidate.xpi.extracted/manifest.json",
     ".tmp/review.log"
   ]){

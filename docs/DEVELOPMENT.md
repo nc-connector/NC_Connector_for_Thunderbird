@@ -1581,7 +1581,9 @@ Before you ship:
      to linter rules. The local runner only prepares the add-on payload and calls
      upstream `verify.js`; GitHub Actions uses the same update and review commands.
    - the linter already covers generic review rules such as unsafe dynamic HTML writes, manifest/path issues, permissions, vendor files, and Thunderbird API version checks.
-   - the installed upstream package is `webext-linter`. The wrapper always adds
+   - the installed upstream package is `@thunderbirdops/webext-linter`, which
+     requires Node.js 24.15.0 or newer. The CI linter job uses Node.js 24 LTS.
+     The wrapper always adds
      `--allow-experiments` and `--eslint`; JavaScript code-sanity checks are
      mandatory in local tests and CI. Check selection and report format retain
      upstream defaults. The direct `webext-linter` command also enables ESLint.
