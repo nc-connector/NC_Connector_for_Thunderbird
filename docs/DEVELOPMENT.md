@@ -850,15 +850,14 @@ Properties used:
 
 ### 9.1 Official calendar experiment API (as-is)
 
-We rely on `browser.calendar.items.*` from:
-- `experiments/calendar/**` (must remain unchanged)
+`experiments/calendar/**` comes from [Thunderbird's Calendar API draft at `b094c859`](https://github.com/thunderbird/webext-experiments/tree/b094c859b1588e2ae92a374fc226e669bda79d98/calendar/experiments/calendar). Keep the upstream files unchanged.
 
 We subscribe to:
 - `browser.calendar.items.onCreated`
 - `browser.calendar.items.onUpdated`
 - `browser.calendar.items.onRemoved`
 
-We use `returnFormat: "ical"` so our parsing logic stays consistent.
+We request `returnFormat: "ical"` when reading or updating items and when subscribing to events that carry item data. The draft defaults to jCal otherwise. `onUpdated` now also passes the previous item; our listener uses only the first argument.
 
 ### 9.2 What we do on create/update/remove
 
