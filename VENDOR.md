@@ -19,13 +19,13 @@
 ## DOMPurify
 
 - Package: `dompurify`
-- Version: `3.4.17`
-- Source: https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz
-- Source integrity (SHA-512): `sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==`
+- Version: `3.5.1`
+- Source: https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz
+- Source integrity (SHA-512): `sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==`
 - Upstream repository: https://github.com/cure53/DOMPurify
-- Upstream tag: `3.4.17`, commit `a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575`
+- Upstream tag: `3.5.1`, commit `64db587148c15e3c7be227f360e0c6d2f139e536`
 - Included file: `vendor/purify.js` (unchanged UMD browser distribution from `dist/purify.js`)
-- SHA-256: `A7B6DC750251C79C95592D6ABF8908BCECB51319B0B5C4194B82222566ED29B9`
+- SHA-256: `2D08D79823D4EC3E388F56F29A8E4B4C8E2AC40BC2A752295A98FC45C9FDA39B`
 - License: Apache-2.0 OR MPL-2.0
 - Usage in this add-on:
   - Client-side sanitization of backend-provided Talk invitation HTML

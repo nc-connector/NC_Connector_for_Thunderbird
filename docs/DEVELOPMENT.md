@@ -850,15 +850,14 @@ Properties used:
 
 ### 9.1 Official calendar experiment API (as-is)
 
-We rely on `browser.calendar.items.*` from:
-- `experiments/calendar/**` (must remain unchanged)
+`experiments/calendar/**` comes from [Thunderbird's Calendar API draft at `b094c859`](https://github.com/thunderbird/webext-experiments/tree/b094c859b1588e2ae92a374fc226e669bda79d98/calendar/experiments/calendar). Keep the upstream files unchanged.
 
 We subscribe to:
 - `browser.calendar.items.onCreated`
 - `browser.calendar.items.onUpdated`
 - `browser.calendar.items.onRemoved`
 
-We use `returnFormat: "ical"` so our parsing logic stays consistent.
+We request `returnFormat: "ical"` when reading or updating items and when subscribing to events that carry item data. The draft defaults to jCal otherwise. `onUpdated` now also passes the previous item; our listener uses only the first argument.
 
 ### 9.2 What we do on create/update/remove
 
@@ -1582,7 +1581,9 @@ Before you ship:
      to linter rules. The local runner only prepares the add-on payload and calls
      upstream `verify.js`; GitHub Actions uses the same update and review commands.
    - the linter already covers generic review rules such as unsafe dynamic HTML writes, manifest/path issues, permissions, vendor files, and Thunderbird API version checks.
-   - the installed upstream package is `webext-linter`. The wrapper always adds
+   - the installed upstream package is `@thunderbirdops/webext-linter`, which
+     requires Node.js 24.15.0 or newer. The CI linter job uses Node.js 24 LTS.
+     The wrapper always adds
      `--allow-experiments` and `--eslint`; JavaScript code-sanity checks are
      mandatory in local tests and CI. Check selection and report format retain
      upstream defaults. The direct `webext-linter` command also enables ESLint.

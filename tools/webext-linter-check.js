@@ -11,6 +11,7 @@ const projectRoot = path.resolve(__dirname, "..");
 const linterVerify = path.join(
   projectRoot,
   "node_modules",
+  "@thunderbirdops",
   "webext-linter",
   "verify.js"
 );
